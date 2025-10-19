@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm | My Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-store"></i>
+                My Store - Admin Panel
+            </a>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <span>Admin</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1><i class="fas fa-cog"></i> Quản lý hệ thống</h1>
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-link active" data-section="products">Quản lý sản phẩm</a></li>
+            <li><a href="#" class="nav-link" data-section="users">Quản lý người dùng</a></li>
+        </ul>
+
+        <div class="section">
+            <!-- Phần sản phẩm -->
+            <div id="products" class="content-section">
+                <h2>Quản lý sản phẩm</h2>
+                <button class="add-button" id="open-add-product-modal">
+                    <i class="fas fa-plus"></i> Thêm sản phẩm
+                </button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Hình ảnh</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Danh mục</th>
+                            <th>Nổi bật</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Phần người dùng -->
+            <div id="users" class="content-section" style="display: none;">
+                <h2>Quản lý người dùng</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Email</th>
+                            <th>Vai trò</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-list">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Modal thêm/sửa sản phẩm -->
+        <div id="product-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-button" id="close-product-modal">&times;</span>
+                <h2 id="modal-title">Thêm sản phẩm</h2>
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    <div class="form-group">
+                        <label for="product-name">Tên sản phẩm:</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Giá:</label>
+                        <input type="number" id="product-price" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Hình ảnh (URL):</label>
+                        <input type="file" id="product-image" required placeholder="img/product.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Danh mục:</label>
+                        <select id="product-category" required>
+                            <option value="">-- Chọn danh mục --</option>
+                            <option value="điện thoại">Điện thoại</option>
+                            <option value="laptop">Laptop</option>
+                            <option value="phụ kiện">Phụ kiện</option>
+                            <option value="khác">Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-hot">Sản phẩm nổi bật:</label>
+                        <select id="product-hot">
+                            <option value="false">Không</option>
+                            <option value="true">Có</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Mô tả:</label>
+                        <textarea id="product-description" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="save-button">
+                        <i class="fas fa-save"></i> Lưu
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-copyright">
+                <i class="fas fa-copyright"></i> 2025 My Store. All rights reserved.
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-question-circle"></i> Trợ giúp</a>
+                <a href="#"><i class="fas fa-envelope"></i> Liên hệ</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Chính sách</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
